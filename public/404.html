@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+  GitHub Pages SPA redirect trick.
+  When GitHub Pages serves a 404, it serves this file.
+  This script reads the path from the URL, encodes it, then redirects
+  to the root (index.html) with the path stored in the query string.
+  index.html then decodes it and pushes the real URL via History API.
+
+  Source: https://github.com/rafgraph/spa-github-pages
+-->
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EcoSari Village</title>
+    <script>
+      // Number of path segments to keep when using a project page (not a user/org page).
+      // Set to 0 for user/org pages (e.g. username.github.io) or to the number
+      // of path segments in your repo name (e.g. 1 for username.github.io/reponame).
+      var pathSegmentsToKeep = 0;
+
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
